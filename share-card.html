@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Card Studio — Creator DNA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="index.html"><span class="logo-mark">▲</span><span data-brand>Creator DNA</span></a>
+    <div class="nav-links">
+      <a href="dashboard.html" data-i18n="navReport">My Report</a>
+      <a href="profile-analysis.html" data-i18n="navAnalyze">Analyze a Profile</a>
+      <a href="share-card.html" class="active" data-i18n="navCards">Share Cards</a>
+      <a href="pricing.html" data-i18n="navPricing">Pricing</a>
+    </div>
+    <div id="nav-auth"></div>
+  </div>
+</nav>
+
+<main class="container" style="padding-top:48px;padding-bottom:60px">
+
+  <div class="section-head reveal">
+    <span class="eyebrow" data-i18n="cardEyebrow">Card Studio</span>
+    <h2 data-i18n="cardTitle">Make your DNA <span class="grad-text">timeline-ready</span></h2>
+    <p data-i18n="cardText">Three designs, one identity. Pick a style, download as a 1080x1350 PNG, and post it with one tap.</p>
+  </div>
+
+  <!-- design picker -->
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px" class="reveal" role="tablist" aria-label="Card design">
+    <button class="btn btn-primary btn-sm" data-variant="violet" id="v-violet" data-i18n="designViolet">Violet Pulse</button>
+    <button class="btn btn-ghost btn-sm" data-variant="electric" id="v-electric" data-i18n="designElectric">Electric Tide</button>
+    <button class="btn btn-ghost btn-sm" data-variant="mono" id="v-mono" data-i18n="designMono">Midnight Mono</button>
+  </div>
+
+  <div class="dash-grid" style="margin-top:0">
+    <!-- live preview -->
+    <div class="reveal">
+      <div id="card-preview"></div>
+      <div style="display:flex;gap:12px;margin-top:18px;flex-wrap:wrap">
+        <button class="btn btn-primary" id="btn-download" data-i18n="dashDownload">Download Card</button>
+        <button class="btn btn-ghost" id="btn-share" data-i18n="dashShareTop">Share on X</button>
+      </div>
+      <p class="mono" style="font-size:11px;color:var(--text-faint);margin-top:12px"><span data-i18n="exportNote">EXPORTS AT 1080x1350 · OPTIMIZED FOR X TIMELINE</span></p>
+    </div>
+
+    <!-- caption + virality -->
+    <div>
+      <div class="glass panel reveal" style="margin-bottom:20px">
+        <h3><span class="dot"></span><span data-i18n="captionTitle">Your share caption</span></h3>
+        <div class="glass" style="padding:18px;border-radius:14px;background:rgba(255,255,255,0.03)">
+          <p class="mono" id="caption" style="font-size:13.5px;line-height:1.8;white-space:pre-line;color:var(--text-dim)"></p>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="btn-copy-caption" style="margin-top:14px" data-i18n="copyCaption">Copy caption</button>
+      </div>
+
+      <div class="glass panel reveal">
+        <h3><span class="dot" style="background:var(--blue);box-shadow:0 0 10px var(--blue)"></span><span data-i18n="inviteFriends">Invite friends</span></h3>
+        <p style="color:var(--text-dim);font-size:14.5px;margin-bottom:14px" data-i18n="inviteCardText">Each friend who runs their report from your link earns you <strong style="color:var(--text)">+1 free profile analysis</strong>.</p>
+        <button class="btn btn-ghost btn-block" id="btn-ref" data-i18n="copyReferral">Copy referral link</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- all designs preview row -->
+  <h3 style="margin:44px 0 18px;font-size:20px" class="reveal" data-i18n="allDesigns">All three designs</h3>
+  <div class="grid-3 reveal">
+    <div id="g-violet"></div>
+    <div id="g-electric"></div>
+    <div id="g-mono"></div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="logo" href="index.html"><span class="logo-mark">▲</span><span data-brand>Creator DNA</span></a>
+    <div class="footer-note" data-i18n="footerNote">© 2026 CREATOR DNA · MVP DEMO</div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  const user = Auth.require();
+  const report = analyzeProfile(user.handle);
+  let variant = "violet";
+  const domVariant = { violet: "", electric: "v-electric", mono: "v-mono" };
+
+  function renderPreview() {
+    document.getElementById("card-preview").innerHTML = cardHTML(report, domVariant[variant]);
+  }
+  renderPreview();
+
+  // gallery
+  document.getElementById("g-violet").innerHTML = cardHTML(report, "");
+  document.getElementById("g-electric").innerHTML = cardHTML(report, "v-electric");
+  document.getElementById("g-mono").innerHTML = cardHTML(report, "v-mono");
+
+  // caption
+  const caption = `${t("cardLine")}\n\n${report.handle} -> ${typeName(report.type)} ${report.type.emoji}\n${t("topTraits")}: ${dynList(report.topTraits).join(" · ")}\n${t("growthScore")}: ${report.growthScore}/100\n${t("viralPotential")}: ${report.scores["Virality Potential"]}/100\n\nxkarakter.app`;
+  document.getElementById("caption").textContent = caption;
+
+  // variant switching
+  document.querySelectorAll("[data-variant]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      variant = btn.dataset.variant;
+      document.querySelectorAll("[data-variant]").forEach(b => { b.className = "btn btn-ghost btn-sm"; });
+      btn.className = "btn btn-primary btn-sm";
+      renderPreview();
+    });
+  });
+
+  document.getElementById("btn-download").addEventListener("click", () => downloadCard(report, variant));
+  document.getElementById("btn-share").addEventListener("click", () => shareOnX(report));
+  document.getElementById("btn-ref").addEventListener("click", () => copyReferral(report.handle));
+  document.getElementById("btn-copy-caption").addEventListener("click", () => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(caption).then(() => toast(t("captionCopied"))).catch(() => prompt("Copy your caption:", caption));
+    } else prompt("Copy your caption:", caption);
+  });
+</script>
+</body>
+</html>

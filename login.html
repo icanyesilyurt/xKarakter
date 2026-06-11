@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in — Creator DNA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="index.html"><span class="logo-mark">▲</span><span data-brand>Creator DNA</span></a>
+    <div class="nav-links"><a href="pricing.html" data-i18n="navPricing">Pricing</a></div>
+    <div id="nav-auth"></div>
+  </div>
+</nav>
+
+<main class="auth-wrap">
+  <div class="glass auth-card">
+    <div class="logo" style="justify-content:center"><span class="logo-mark" style="width:44px;height:44px;font-size:18px;border-radius:13px">▲</span></div>
+    <h1 data-i18n="loginTitle">Decode your profile</h1>
+    <p class="sub" data-i18n="loginSub">Connect your X account to generate your Creator DNA report. Free for your own profile.</p>
+
+    <!-- step 1: connect -->
+    <div id="step-connect">
+      <button class="btn btn-x btn-block btn-lg" id="btn-x">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span data-i18n="navContinueX">Continue with X</span>
+      </button>
+      <div class="divider" data-i18n="divider">MOCK AUTH · OAUTH-READY</div>
+      <p style="font-size:12.5px;color:var(--text-faint)" data-i18n="oauthNote">This demo simulates the X OAuth flow. The real integration plugs into the same <span class="mono">Auth.login()</span> entry point.</p>
+    </div>
+
+    <!-- step 2: pick a handle (simulated OAuth consent) -->
+    <div id="step-handle" style="display:none;text-align:left">
+      <div class="field">
+        <label for="handle" data-i18n="yourHandle">Your X handle</label>
+        <input class="input mono-input" id="handle" placeholder="@yourhandle" data-i18n-placeholder="handleMinePlaceholder" autocomplete="off" maxlength="30">
+      </div>
+      <button class="btn btn-primary btn-block" id="btn-go" data-i18n="authorize">Authorize &amp; Analyze -></button>
+      <p style="font-size:12px;color:var(--text-faint);margin-top:14px;text-align:center" data-i18n="readonly">Read-only access · We never post without asking</p>
+    </div>
+
+    <!-- step 3: analyzing -->
+    <div id="step-loading" style="display:none">
+      <div class="orb" style="width:110px;height:110px;margin:10px auto 22px;filter:blur(22px)"></div>
+      <p class="mono" id="loading-msg" style="font-size:13px;color:var(--blue)" data-i18n="loading1">Reading posting patterns...</p>
+    </div>
+  </div>
+</main>
+
+<script src="script.js"></script>
+<script>
+  if (Auth.user()) window.location.href = "dashboard.html";
+
+  const stepConnect = document.getElementById("step-connect");
+  const stepHandle = document.getElementById("step-handle");
+  const stepLoading = document.getElementById("step-loading");
+
+  document.getElementById("btn-x").addEventListener("click", () => {
+    stepConnect.style.display = "none";
+    stepHandle.style.display = "block";
+    document.getElementById("handle").focus();
+  });
+
+  function go() {
+    const h = document.getElementById("handle").value.trim();
+    if (!h) { toast(t("enterOwnHandle")); return; }
+    stepHandle.style.display = "none";
+    stepLoading.style.display = "block";
+    const msgs = lang() === "tr"
+      ? ["Paylaşım ritmi okunuyor...", "Yazı tarzı haritalanıyor...", "Dokuz boyut skorlanıyor...", "Karakter tipin eşleşiyor..."]
+      : ["Reading posting patterns...", "Mapping writing style...", "Scoring nine dimensions...", "Matching your archetype..."];
+    let i = 0;
+    const tick = setInterval(() => {
+      i = (i + 1) % msgs.length;
+      document.getElementById("loading-msg").textContent = msgs[i];
+    }, 700);
+    setTimeout(() => {
+      clearInterval(tick);
+      const user = Auth.login(h);
+      const report = analyzeProfile(user.handle);
+      DB.saveReport(report);
+      window.location.href = "dashboard.html";
+    }, 2900);
+  }
+  document.getElementById("btn-go").addEventListener("click", go);
+  document.getElementById("handle").addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+</script>
+</body>
+</html>

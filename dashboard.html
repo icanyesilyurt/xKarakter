@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Report — Creator DNA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="index.html"><span class="logo-mark">▲</span><span data-brand>Creator DNA</span></a>
+    <div class="nav-links">
+      <a href="dashboard.html" class="active" data-i18n="navReport">My Report</a>
+      <a href="profile-analysis.html" data-i18n="navAnalyze">Analyze a Profile</a>
+      <a href="share-card.html" data-i18n="navCards">Share Cards</a>
+      <a href="pricing.html" data-i18n="navPricing">Pricing</a>
+    </div>
+    <div id="nav-auth"></div>
+  </div>
+</nav>
+
+<main class="container" style="padding-top:36px;padding-bottom:60px">
+
+  <!-- profile header -->
+  <div class="glass dash-header reveal">
+    <div class="avatar" id="d-avatar">?</div>
+    <div class="who">
+      <h1 id="d-name">—</h1>
+      <div class="handle" id="d-handle">@—</div>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn btn-primary btn-sm" id="btn-share-top" data-i18n="dashShareTop">Share on X</button>
+    <a class="btn btn-ghost btn-sm" href="share-card.html" data-i18n="dashCardStudio">Card Studio</a>
+  </div>
+
+  <!-- archetype banner -->
+  <div class="glass type-banner reveal" style="background:var(--grad-soft);border-color:var(--border-bright)">
+    <div>
+      <div class="t-label" data-i18n="dashTypeLabel">Your Creator DNA</div>
+      <h2 class="grad-text" id="d-type">—</h2>
+      <p id="d-desc">—</p>
+      <div class="chiprow" id="d-traits" style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap"></div>
+    </div>
+    <div class="growth-ring" aria-label="Growth score">
+      <svg width="130" height="130" viewBox="0 0 130 130">
+        <circle cx="65" cy="65" r="56" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="9"/>
+        <circle id="ring" cx="65" cy="65" r="56" fill="none" stroke="url(#rg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="352" stroke-dashoffset="352" style="transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)"/>
+        <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient></defs>
+      </svg>
+      <div class="ring-txt"><span id="d-growth">0</span></div>
+    </div>
+  </div>
+
+  <!-- score grid -->
+  <h3 style="margin:34px 0 16px;font-size:20px" class="reveal" data-i18n="dashNine">Nine dimensions</h3>
+  <div class="score-grid reveal" id="d-scores"></div>
+
+  <!-- radar + posting profile -->
+  <div class="dash-grid">
+    <div class="glass panel reveal center">
+      <h3 style="justify-content:center"><span class="dot"></span><span data-i18n="dashShape">DNA shape</span></h3>
+      <canvas id="radar"></canvas>
+    </div>
+    <div class="glass panel reveal">
+      <h3><span class="dot"></span><span data-i18n="dashPosting">Posting profile</span></h3>
+      <div class="kv-row"><span class="k" data-i18n="dashPostingStyle">Posting style</span><span class="v" id="d-posting">—</span></div>
+      <div class="kv-row"><span class="k" data-i18n="dashComm">Communication archetype</span><span class="v" id="d-comm">—</span></div>
+      <div class="kv-row"><span class="k" data-i18n="dashAudience">Most likely audience</span><span class="v" id="d-audtype">—</span></div>
+      <div class="kv-row"><span class="k" data-i18n="dashCategory">Creator category</span><span class="v" id="d-cat">—</span></div>
+      <div class="kv-row"><span class="k" data-i18n="dashGrowthPattern">Estimated growth pattern</span><span class="v" id="d-pattern">—</span></div>
+    </div>
+  </div>
+
+  <!-- strengths / weaknesses -->
+  <div class="dash-grid">
+    <div class="glass panel reveal">
+      <h3><span class="dot" style="background:var(--green);box-shadow:0 0 10px var(--green)"></span><span data-i18n="dashStrengths">Strengths</span></h3>
+      <ul id="d-strengths"></ul>
+    </div>
+    <div class="glass panel reveal">
+      <h3><span class="dot" style="background:var(--amber);box-shadow:0 0 10px var(--amber)"></span><span data-i18n="dashWeaknesses">Weaknesses</span></h3>
+      <ul id="d-weak"></ul>
+    </div>
+  </div>
+
+  <!-- psych + growth -->
+  <div class="dash-grid">
+    <div class="glass panel reveal">
+      <h3><span class="dot"></span><span data-i18n="dashPsych">Psychological signals</span></h3>
+      <ul id="d-psych"></ul>
+    </div>
+    <div class="glass panel reveal">
+      <h3><span class="dot" style="background:var(--cyan);box-shadow:0 0 10px var(--cyan)"></span><span data-i18n="dashGrowthOpps">Growth opportunities</span></h3>
+      <ul id="d-growthrec"></ul>
+    </div>
+  </div>
+
+  <!-- content suggestions -->
+  <div class="glass panel reveal" style="margin-top:20px">
+    <h3><span class="dot"></span><span data-i18n="dashSuggestions">Content suggestions, built for your DNA</span></h3>
+    <ul id="d-suggest"></ul>
+  </div>
+
+  <!-- share card + virality -->
+  <div class="dash-grid">
+    <div class="reveal">
+      <div id="d-card"></div>
+      <div style="display:flex;gap:12px;margin-top:16px;flex-wrap:wrap">
+        <button class="btn btn-primary" id="btn-share" data-i18n="dashShareTop">Share on X</button>
+        <button class="btn btn-ghost" id="btn-download" data-i18n="dashDownload">Download Card</button>
+      </div>
+    </div>
+    <div class="glass panel reveal">
+      <h3><span class="dot"></span><span data-i18n="inviteTitle">Invite friends, decode together</span></h3>
+      <p style="color:var(--text-dim);font-size:14.5px;margin-bottom:16px" data-i18n="inviteText">Every friend who joins from your link unlocks <strong style="color:var(--text)">+1 free profile analysis</strong> for you. Tag your group chat and compare archetypes.</p>
+      <button class="btn btn-ghost btn-block" id="btn-ref" style="margin-bottom:24px" data-i18n="copyReferral">Copy referral link</button>
+      <h3><span class="dot" style="background:var(--blue);box-shadow:0 0 10px var(--blue)"></span><span data-i18n="leaderboard">Leaderboard</span></h3>
+      <div class="mono" style="font-size:10.5px;letter-spacing:.18em;color:var(--text-faint);margin-bottom:6px"><span data-i18n="mostShared">MOST SHARED REPORTS · THIS WEEK</span></div>
+      <div id="d-leaderboard"></div>
+      <div class="mono" style="font-size:10.5px;letter-spacing:.18em;color:var(--text-faint);margin:18px 0 6px"><span data-i18n="commonTypes">MOST COMMON DNA TYPES</span></div>
+      <div id="d-lbtypes"></div>
+    </div>
+  </div>
+
+  <!-- upsell -->
+  <div class="glass cta-band reveal" style="margin-top:28px">
+    <h2 data-i18n="upsellTitle">Now decode <span class="grad-text">anyone.</span></h2>
+    <p data-i18n="upsellText">You know your DNA. What about your co-founder\'s? Your rival\'s? That account you can\'t stop reading? Deep reports on any profile, from $3.</p>
+    <div class="hero-cta" style="justify-content:center">
+      <a href="profile-analysis.html" class="btn btn-primary" data-i18n="upsellAnalyze">Analyze Another Profile</a>
+      <a href="pricing.html" class="btn btn-ghost" data-i18n="upsellPlans">View Plans</a>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="logo" href="index.html"><span class="logo-mark">▲</span><span data-brand>Creator DNA</span></a>
+    <div class="footer-note" data-i18n="footerNote">© 2026 CREATOR DNA · MVP DEMO</div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  // demo mode lets the landing page show a sample report without login
+  const params = new URLSearchParams(window.location.search);
+  const isDemo = params.get("demo") === "1";
+  let user = Auth.user();
+  if (!user && !isDemo) { window.location.href = "login.html"; }
+  if (!user) user = { handle: "sample_creator" };
+
+  const report = analyzeProfile(user.handle);
+  if (!isDemo) DB.saveReport(report);
+
+  // header
+  document.getElementById("d-avatar").textContent = user.handle[0].toUpperCase();
+  document.getElementById("d-name").textContent = user.handle;
+  document.getElementById("d-handle").textContent = report.handle;
+
+  // banner
+  document.getElementById("d-type").textContent = typeName(report.type) + " " + report.type.emoji;
+  document.getElementById("d-desc").textContent = typeDesc(report.type);
+  document.getElementById("d-traits").innerHTML = dynList(report.topTraits).map(t => `<span class="chip blue">${t}</span>`).join("");
+  document.getElementById("d-growth").textContent = report.growthScore;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    document.getElementById("ring").style.strokeDashoffset = 352 - (352 * report.growthScore / 100);
+  }));
+
+  // scores
+  const sg = document.getElementById("d-scores");
+  Object.entries(report.scores).forEach(([k, v]) => {
+    sg.insertAdjacentHTML("beforeend", `
+      <div class="glass glass-hover score-card">
+        <div class="label">${metricLabel(k)}</div>
+        <div class="value grad-text">${v}%</div>
+        <div class="score-bar"><div class="fill" data-w="${v}"></div></div>
+      </div>`);
+  });
+  animateBars();
+
+  // radar
+  const radarLabels = ["Writing", "Trust", "Lead", "Humor", "Create", "Consist", "Viral", "Money", "Commty"];
+  drawRadar(document.getElementById("radar"), radarLabels, Object.values(report.scores));
+  window.addEventListener("resize", () => drawRadar(document.getElementById("radar"), radarLabels, Object.values(report.scores)));
+
+  // posting profile
+  document.getElementById("d-posting").textContent = dyn(report.postingStyle);
+  document.getElementById("d-comm").textContent = dyn(report.commArchetype);
+  document.getElementById("d-audtype").textContent = dyn(report.audienceType);
+  document.getElementById("d-cat").textContent = typeName(report.type);
+  document.getElementById("d-pattern").textContent = lang() === "tr" ? "Büyüme dalgalar halinde gelir; viral potansiyeli sadık kitleye çevirmek ana iş." : report.growthPattern;
+
+  // lists
+  const li = (icon, t) => `<li><span class="li-icon">${icon}</span>${t}</li>`;
+  document.getElementById("d-strengths").innerHTML = typeStrengths(report.type).map(s => li("✦", s)).join("");
+  document.getElementById("d-weak").innerHTML = typeWeaknesses(report.type).map(s => li("△", s)).join("");
+  document.getElementById("d-psych").innerHTML = dynList(report.psychSignals).map(s => li("◉", s)).join("");
+  document.getElementById("d-growthrec").innerHTML = li("↗", typeGrowth(report.type)) + li("↗", lang() === "tr" ? "Tutarlı format + paylaşılabilir kart = daha güçlü dönüşüm." : report.growthPattern);
+  document.getElementById("d-suggest").innerHTML = report.contentSuggestions.map(s => li("✎", lang() === "tr" ? "Paylaşılabilir bir seri formatı dene; insanlar isimli formatları takip eder." : s)).join("");
+
+  // share card
+  document.getElementById("d-card").innerHTML = cardHTML(report);
+  document.getElementById("btn-share").addEventListener("click", () => shareOnX(report));
+  document.getElementById("btn-share-top").addEventListener("click", () => shareOnX(report));
+  document.getElementById("btn-download").addEventListener("click", () => downloadCard(report, "violet"));
+  document.getElementById("btn-ref").addEventListener("click", () => copyReferral(report.handle));
+
+  // leaderboards (mock)
+  const lb = lang() === "tr" ? [
+    ["Günün Karakteri", "@mira_builds", "The Builder", "3.2k"],
+    ["En Kaotik", "@rebel_mode", "The Rebel", "2.9k"],
+    ["En Eğlenceli Profil", "@kofi_writes", "The Entertainer", "2.8k"],
+    ["En Derin Düşünen", "@naval", "The Philosopher", "2.4k"],
+    ["En Tehlikeli Tartışmacı", "@pmarca", "The Provocateur", "2.1k"],
+    ["Ana Karakter Enerjisi", "@solenne", "The Visionary", "1.9k"]
+  ] : [
+    ["Character of the Day", "@mira_builds", "The Builder", "3.2k"],
+    ["Most Chaotic", "@rebel_mode", "The Rebel", "2.9k"],
+    ["Funniest Profile", "@kofi_writes", "The Entertainer", "2.8k"],
+    ["Deepest Thinker", "@naval", "The Philosopher", "2.4k"],
+    ["Most Dangerous Debater", "@pmarca", "The Provocateur", "2.1k"],
+    ["Main Character Energy", "@solenne", "The Visionary", "1.9k"]
+  ];
+  document.getElementById("d-leaderboard").innerHTML = lb.map((r, i) => `
+    <div class="lb-row"><span class="lb-rank">0${i + 1}</span><span class="lb-name"><strong>${r[0]}</strong><br>${r[1]} <span style="color:var(--text-faint);font-size:12.5px">· ${r[2]}</span></span><span class="lb-val">${r[3]}</span></div>`).join("");
+
+  const types = [["The Builder", 18], ["The Storyteller", 14], ["The Analyst", 12], ["The Visionary", 11], ["The Entertainer", 9]];
+  document.getElementById("d-lbtypes").innerHTML = types.map((t, i) => `
+    <div class="lb-row"><span class="lb-rank">0${i + 1}</span><span class="lb-name">${t[0]}</span><span class="lb-val">${t[1]}%</span></div>`).join("");
+
+  applyI18n();
+  initReveal();
+</script>
+</body>
+</html>

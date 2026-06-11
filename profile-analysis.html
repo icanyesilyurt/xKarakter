@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analyze a Profile — Creator DNA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="index.html"><span class="logo-mark">▲</span><span data-brand>Creator DNA</span></a>
+    <div class="nav-links">
+      <a href="dashboard.html" data-i18n="navReport">My Report</a>
+      <a href="profile-analysis.html" class="active" data-i18n="navAnalyze">Analyze a Profile</a>
+      <a href="share-card.html" data-i18n="navCards">Share Cards</a>
+      <a href="pricing.html" data-i18n="navPricing">Pricing</a>
+    </div>
+    <div id="nav-auth"></div>
+  </div>
+</nav>
+
+<main class="container" style="padding-top:48px;padding-bottom:60px">
+
+  <div class="section-head reveal">
+    <span class="eyebrow" data-i18n="profileEyebrow">Premium · Deep analysis</span>
+    <h2 data-i18n="profileTitle">Decode <span class="grad-text">anyone\'s</span> Creator DNA</h2>
+    <p data-i18n="profileText">Enter any public X handle. Get their archetype, audience, influence score, monetization potential, and a 12-month growth prediction.</p>
+  </div>
+
+  <div class="glass panel reveal" style="max-width:560px;margin-bottom:36px">
+    <div class="field">
+      <label for="target" data-i18n="handleLabel">X handle to analyze</label>
+      <input class="input mono-input" id="target" placeholder="@anyhandle" data-i18n-placeholder="handlePlaceholder" maxlength="30" autocomplete="off">
+    </div>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <button class="btn btn-primary" id="btn-analyze" data-i18n="runDeep">Run deep analysis</button>
+      <span class="mono" style="font-size:12px;color:var(--text-faint)"><span data-i18n="credits">Credits:</span> <span id="credit-count" style="color:var(--blue)">0</span></span>
+    </div>
+  </div>
+
+  <!-- result -->
+  <div id="result" style="display:none">
+
+    <div class="glass type-banner reveal" style="background:var(--grad-soft);border-color:var(--border-bright)">
+      <div>
+        <div class="t-label"><span data-i18n="resultLabel">Creator DNA ·</span> <span id="r-handle">@-</span></div>
+        <h2 class="grad-text" id="r-type">—</h2>
+        <p id="r-desc">—</p>
+      </div>
+      <div class="growth-ring">
+        <svg width="130" height="130" viewBox="0 0 130 130">
+          <circle cx="65" cy="65" r="56" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="9"/>
+          <circle id="r-ring" cx="65" cy="65" r="56" fill="none" stroke="url(#rg2)" stroke-width="9" stroke-linecap="round" stroke-dasharray="352" stroke-dashoffset="352" style="transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)"/>
+          <defs><linearGradient id="rg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient></defs>
+        </svg>
+        <div class="ring-txt"><span id="r-influence">0</span></div>
+      </div>
+    </div>
+
+    <!-- premium metrics, gated -->
+    <div class="locked-overlay" id="gate">
+      <div class="blurred" id="gated-content">
+        <div class="score-grid" id="r-premium" style="margin-bottom:20px"></div>
+        <div class="dash-grid" style="margin-top:0">
+          <div class="glass panel">
+            <h3><span class="dot"></span><span data-i18n="audienceAnalysis">Audience analysis</span></h3>
+            <div class="kv-row"><span class="k" data-i18n="dashAudience">Most likely audience</span><span class="v" id="r-audience">—</span></div>
+            <div class="kv-row"><span class="k" data-i18n="audienceMatch">Audience match</span><span class="v" id="r-audmatch">—</span></div>
+            <div class="kv-row"><span class="k" data-i18n="dashPostingStyle">Posting style</span><span class="v" id="r-posting">—</span></div>
+            <div class="kv-row"><span class="k" data-i18n="dashComm">Communication archetype</span><span class="v" id="r-comm">—</span></div>
+            <div class="kv-row"><span class="k" data-i18n="growthPrediction">Growth prediction</span><span class="v" id="r-predict">—</span></div>
+          </div>
+          <div>
+            <div class="glass panel" style="margin-bottom:20px">
+              <h3><span class="dot" style="background:var(--green);box-shadow:0 0 10px var(--green)"></span><span data-i18n="dashStrengths">Strengths</span></h3>
+              <ul id="r-strengths"></ul>
+            </div>
+            <div class="glass panel">
+              <h3><span class="dot" style="background:var(--amber);box-shadow:0 0 10px var(--amber)"></span><span data-i18n="dashWeaknesses">Weaknesses</span></h3>
+              <ul id="r-weak"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="lock-cta" id="lock-cta">
+        <div class="glass lock-box">
+          <div class="lock-icon">🔒</div>
+          <h3 style="margin-bottom:8px" data-i18n="premiumTitle">This is a premium report</h3>
+          <p style="color:var(--text-dim);font-size:14px;margin-bottom:18px" data-i18n="premiumText">Unlock the full deep analysis - influence, monetization, brand compatibility, community power, trust, and growth prediction.</p>
+          <a href="pricing.html" class="btn btn-primary btn-block" style="margin-bottom:10px" data-i18n="unlockFrom">Unlock from $3</a>
+          <button class="btn btn-ghost btn-block btn-sm" id="btn-demo-credit" data-i18n="simulatePurchase">Simulate purchase (demo)</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap" id="r-actions">
+      <button class="btn btn-primary" id="btn-r-share" data-i18n="shareThis">Share this report on X</button>
+      <button class="btn btn-ghost" id="btn-r-download" data-i18n="dashDownload">Download card</button>
+    </div>
+  </div>
+
+  <!-- recent searches -->
+  <div class="glass panel reveal" style="margin-top:40px">
+    <h3><span class="dot" style="background:var(--blue);box-shadow:0 0 10px var(--blue)"></span><span data-i18n="recentSearches">Your recent profile searches</span></h3>
+    <div id="recent">
+      <p style="color:var(--text-faint);font-size:14px" data-i18n="noSearches">No searches yet. Curiosity starts above. ^</p>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="logo" href="index.html"><span class="logo-mark">▲</span><span data-brand>Creator DNA</span></a>
+    <div class="footer-note" data-i18n="footerNote">© 2026 CREATOR DNA · MVP DEMO</div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  const user = Auth.require();
+  let currentReport = null;
+
+  function refreshCredits() {
+    const c = DB.getCredits();
+    document.getElementById("credit-count").textContent = c >= 9999 ? "∞" : c;
+  }
+  refreshCredits();
+
+  function renderRecent() {
+    const s = DB.getReports().filter(r => r.deep);
+    if (!s.length) return;
+    document.getElementById("recent").innerHTML = s.slice(0, 6).map((r, i) => `
+      <div class="lb-row"><span class="lb-rank">0${i + 1}</span><span class="lb-name">${r.handle} <span style="color:var(--text-faint);font-size:12.5px">· ${r.type.name}</span></span><span class="lb-val">${r.deep.influenceScore}/100</span></div>`).join("");
+  }
+  renderRecent();
+
+  function unlock() {
+    document.getElementById("gated-content").classList.remove("blurred");
+    document.getElementById("lock-cta").style.display = "none";
+  }
+  function lock() {
+    document.getElementById("gated-content").classList.add("blurred");
+    document.getElementById("lock-cta").style.display = "grid";
+  }
+
+  function runAnalysis() {
+    const h = document.getElementById("target").value.trim();
+    if (!h) { toast(t("enterHandle")); return; }
+
+    const report = analyzeProfile(h, true);
+    currentReport = report;
+    DB.logSearch(report.handle);
+
+    // banner
+    document.getElementById("r-handle").textContent = report.handle;
+    document.getElementById("r-type").textContent = typeName(report.type) + " " + report.type.emoji;
+    document.getElementById("r-desc").textContent = typeDesc(report.type);
+    document.getElementById("r-influence").textContent = report.deep.influenceScore;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      document.getElementById("r-ring").style.strokeDashoffset = 352 - (352 * report.deep.influenceScore / 100);
+    }));
+
+    // premium metrics
+    const metrics = [
+      ["Estimated Influence", report.deep.influenceScore],
+      ["Monetization Potential", report.deep.monetization],
+      ["Brand Compatibility", report.deep.brandCompat],
+      ["Community Power", report.deep.communityPower],
+      ["Trust Score", report.deep.trustScore],
+      ["Virality Potential", report.scores["Virality Potential"]]
+    ];
+    document.getElementById("r-premium").innerHTML = metrics.map(([k, v]) => `
+      <div class="glass score-card">
+        <div class="label">${metricLabel(k)}</div>
+        <div class="value grad-text">${v}%</div>
+        <div class="score-bar"><div class="fill" data-w="${v}"></div></div>
+      </div>`).join("");
+
+    document.getElementById("r-audience").textContent = dyn(report.audienceType);
+    document.getElementById("r-audmatch").textContent = typeAudience(report.type).join(", ");
+    document.getElementById("r-posting").textContent = dyn(report.postingStyle);
+    document.getElementById("r-comm").textContent = dyn(report.commArchetype);
+    document.getElementById("r-predict").textContent = lang() === "tr" ? "Mevcut ritimle 12 ay içinde dikkat çekici büyüme potansiyeli var." : report.deep.growthPrediction;
+    const li = (icon, t) => `<li><span class="li-icon">${icon}</span>${t}</li>`;
+    document.getElementById("r-strengths").innerHTML = typeStrengths(report.type).map(s => li("✦", s)).join("");
+    document.getElementById("r-weak").innerHTML = typeWeaknesses(report.type).map(s => li("△", s)).join("");
+
+    // credit gate
+    const credits = DB.getCredits();
+    if (credits > 0) {
+      if (credits < 9999) DB.setCredits(credits - 1);
+      DB.saveReport(report);
+      unlock();
+      toast(t("deepUnlocked"));
+    } else {
+      lock();
+    }
+    refreshCredits();
+    renderRecent();
+
+    document.getElementById("result").style.display = "block";
+    animateBars(document.getElementById("result"));
+    document.getElementById("result").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  document.getElementById("btn-analyze").addEventListener("click", runAnalysis);
+  document.getElementById("target").addEventListener("keydown", e => { if (e.key === "Enter") runAnalysis(); });
+
+  document.getElementById("btn-demo-credit").addEventListener("click", () => {
+    DB.setCredits(DB.getCredits() + 1);
+    toast(t("demoCredit"));
+    runAnalysis();
+  });
+
+  document.getElementById("btn-r-share").addEventListener("click", () => { if (currentReport) shareOnX(currentReport); });
+  document.getElementById("btn-r-download").addEventListener("click", () => { if (currentReport) downloadCard(currentReport, "electric"); });
+</script>
+</body>
+</html>
