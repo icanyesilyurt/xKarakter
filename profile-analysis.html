@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Analyze a Profile — Creator DNA</title>
+<title>X Stalk — XORA</title>
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -13,12 +13,12 @@
 
 <nav class="nav">
   <div class="nav-inner">
-    <a class="logo" href="index.html"><span class="logo-mark">▲</span><span data-brand>Creator DNA</span></a>
+    <a class="logo" href="index.html"><span class="logo-mark">XO</span><span data-brand>XORA</span></a>
     <div class="nav-links">
       <a href="dashboard.html" data-i18n="navReport">My Report</a>
-      <a href="profile-analysis.html" class="active" data-i18n="navAnalyze">Analyze a Profile</a>
-      <a href="share-card.html" data-i18n="navCards">Share Cards</a>
-      <a href="pricing.html" data-i18n="navPricing">Pricing</a>
+      <a href="profile-analysis.html" class="active" data-i18n="navAnalyze">X Stalk</a>
+      <a href="share-card.html" data-i18n="navCards">Card Studio</a>
+      <a href="pricing.html" data-i18n="navCredits">Credits</a>
     </div>
     <div id="nav-auth"></div>
   </div>
@@ -28,7 +28,7 @@
 
   <div class="section-head reveal">
     <span class="eyebrow" data-i18n="profileEyebrow">Premium · Deep analysis</span>
-    <h2 data-i18n="profileTitle">Decode <span class="grad-text">anyone\'s</span> Creator DNA</h2>
+    <h2 data-i18n="profileTitle">Decode <span class="grad-text">anyone\'s</span> XORA</h2>
     <p data-i18n="profileText">Enter any public X handle. Get their archetype, audience, influence score, monetization potential, and a 12-month growth prediction.</p>
   </div>
 
@@ -43,12 +43,24 @@
     </div>
   </div>
 
+  <section class="glass panel reveal" id="match" style="max-width:760px;margin-bottom:36px">
+    <span class="eyebrow" data-i18n="matchEyebrow">X Match</span>
+    <h2 style="font-size:30px;margin-bottom:10px" data-i18n="matchTitlePage">Test two X identities</h2>
+    <p style="color:var(--text-dim);margin-bottom:18px" data-i18n="matchTextPage">Two handles. One compatibility score. Probably one group chat argument.</p>
+    <div class="grid-2">
+      <div class="field"><label for="match-a" data-i18n="firstHandle">First X handle</label><input class="input mono-input" id="match-a" placeholder="@first" maxlength="30"></div>
+      <div class="field"><label for="match-b" data-i18n="secondHandle">Second X handle</label><input class="input mono-input" id="match-b" placeholder="@second" maxlength="30"></div>
+    </div>
+    <button class="btn btn-primary" id="btn-match" data-i18n="runMatch">Test compatibility</button>
+    <div id="match-result" style="display:none;margin-top:18px"></div>
+  </section>
+
   <!-- result -->
   <div id="result" style="display:none">
 
     <div class="glass type-banner reveal" style="background:var(--grad-soft);border-color:var(--border-bright)">
       <div>
-        <div class="t-label"><span data-i18n="resultLabel">Creator DNA ·</span> <span id="r-handle">@-</span></div>
+        <div class="t-label"><span data-i18n="resultLabel">XORA ·</span> <span id="r-handle">@-</span></div>
         <h2 class="grad-text" id="r-type">—</h2>
         <p id="r-desc">—</p>
       </div>
@@ -116,8 +128,8 @@
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <a class="logo" href="index.html"><span class="logo-mark">▲</span><span data-brand>Creator DNA</span></a>
-    <div class="footer-note" data-i18n="footerNote">© 2026 CREATOR DNA · MVP DEMO</div>
+    <a class="logo" href="index.html"><span class="logo-mark">XO</span><span data-brand>XORA</span></a>
+    <div class="footer-note" data-i18n="footerNote">© 2026 XORA · MVP DEMO</div>
   </div>
 </footer>
 
@@ -220,6 +232,22 @@
 
   document.getElementById("btn-r-share").addEventListener("click", () => { if (currentReport) shareOnX(currentReport); });
   document.getElementById("btn-r-download").addEventListener("click", () => { if (currentReport) downloadCard(currentReport, "electric"); });
+
+  document.getElementById("btn-match").addEventListener("click", () => {
+    const a = document.getElementById("match-a").value.trim();
+    const b = document.getElementById("match-b").value.trim();
+    if (!a || !b) { toast(t("enterHandle")); return; }
+    const ra = analyzeProfile(a, true);
+    const rb = analyzeProfile(b, true);
+    const score = 42 + (hashStr(ra.handle + rb.handle) % 57);
+    document.getElementById("match-result").style.display = "block";
+    document.getElementById("match-result").innerHTML = `
+      <div class="glass score-card">
+        <div class="label">${t("matchResultTitle")}</div>
+        <div class="value grad-text">${score}%</div>
+        <p style="color:var(--text-dim)">${ra.handle} + ${rb.handle}: ${lang() === "tr" ? "XORA bu ikilide timeline kimyası buldu. Detaylar Merak Kredisi ister." : "XORA found timeline chemistry here. The deeper read uses Curiosity Credits."}</p>
+      </div>`;
+  });
 </script>
 </body>
 </html>

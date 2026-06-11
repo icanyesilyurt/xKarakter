@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Your Report — Creator DNA</title>
+<title>Your Report — XORA</title>
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -13,12 +13,12 @@
 
 <nav class="nav">
   <div class="nav-inner">
-    <a class="logo" href="index.html"><span class="logo-mark">▲</span><span data-brand>Creator DNA</span></a>
+    <a class="logo" href="index.html"><span class="logo-mark">XO</span><span data-brand>XORA</span></a>
     <div class="nav-links">
       <a href="dashboard.html" class="active" data-i18n="navReport">My Report</a>
-      <a href="profile-analysis.html" data-i18n="navAnalyze">Analyze a Profile</a>
-      <a href="share-card.html" data-i18n="navCards">Share Cards</a>
-      <a href="pricing.html" data-i18n="navPricing">Pricing</a>
+      <a href="profile-analysis.html" data-i18n="navAnalyze">X Stalk</a>
+      <a href="share-card.html" data-i18n="navCards">Card Studio</a>
+      <a href="pricing.html" data-i18n="navCredits">Credits</a>
     </div>
     <div id="nav-auth"></div>
   </div>
@@ -38,10 +38,18 @@
     <a class="btn btn-ghost btn-sm" href="share-card.html" data-i18n="dashCardStudio">Card Studio</a>
   </div>
 
+  <div class="profile-strip reveal" id="profile-strip">
+    <div class="mini-score"><span data-i18n="curiosityCredits">Curiosity Credits</span><strong id="profile-credits">0</strong></div>
+    <div class="mini-score"><span data-i18n="lastCard">Latest card</span><strong id="profile-last">-</strong></div>
+    <div class="mini-score"><span data-i18n="history">Past analyses</span><strong id="profile-history">0</strong></div>
+    <div class="mini-score"><span data-i18n="characterHistory">Character history</span><strong id="profile-character">-</strong></div>
+    <div class="mini-score"><span data-i18n="reanalyzeDate">Next re-analysis</span><strong>7d</strong></div>
+  </div>
+
   <!-- archetype banner -->
   <div class="glass type-banner reveal" style="background:var(--grad-soft);border-color:var(--border-bright)">
     <div>
-      <div class="t-label" data-i18n="dashTypeLabel">Your Creator DNA</div>
+      <div class="t-label" data-i18n="dashTypeLabel">Your XORA</div>
       <h2 class="grad-text" id="d-type">—</h2>
       <p id="d-desc">—</p>
       <div class="chiprow" id="d-traits" style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap"></div>
@@ -108,12 +116,13 @@
 
   <!-- share card + virality -->
   <div class="dash-grid">
-    <div class="reveal">
+    <div class="reveal" id="card-workspace">
       <div id="d-card"></div>
       <div style="display:flex;gap:12px;margin-top:16px;flex-wrap:wrap">
         <button class="btn btn-primary" id="btn-share" data-i18n="dashShareTop">Share on X</button>
         <button class="btn btn-ghost" id="btn-download" data-i18n="dashDownload">Download Card</button>
       </div>
+      <p class="share-note" data-i18n="shareImageNote">X does not attach the image automatically. Download your card and attach it to the post.</p>
     </div>
     <div class="glass panel reveal">
       <h3><span class="dot"></span><span data-i18n="inviteTitle">Invite friends, decode together</span></h3>
@@ -141,8 +150,8 @@
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <a class="logo" href="index.html"><span class="logo-mark">▲</span><span data-brand>Creator DNA</span></a>
-    <div class="footer-note" data-i18n="footerNote">© 2026 CREATOR DNA · MVP DEMO</div>
+    <a class="logo" href="index.html"><span class="logo-mark">XO</span><span data-brand>XORA</span></a>
+    <div class="footer-note" data-i18n="footerNote">© 2026 XORA · MVP DEMO</div>
   </div>
 </footer>
 
@@ -162,6 +171,10 @@
   document.getElementById("d-avatar").textContent = user.handle[0].toUpperCase();
   document.getElementById("d-name").textContent = user.handle;
   document.getElementById("d-handle").textContent = report.handle;
+  document.getElementById("profile-credits").textContent = DB.getCredits();
+  document.getElementById("profile-last").textContent = typeName(report.type);
+  document.getElementById("profile-history").textContent = DB.getReports().length;
+  document.getElementById("profile-character").textContent = typeName(report.type);
 
   // banner
   document.getElementById("d-type").textContent = typeName(report.type) + " " + report.type.emoji;
@@ -206,6 +219,7 @@
 
   // share card
   document.getElementById("d-card").innerHTML = cardHTML(report);
+  document.getElementById("profile-strip").insertAdjacentElement("afterend", document.getElementById("card-workspace"));
   document.getElementById("btn-share").addEventListener("click", () => shareOnX(report));
   document.getElementById("btn-share-top").addEventListener("click", () => shareOnX(report));
   document.getElementById("btn-download").addEventListener("click", () => downloadCard(report, "violet"));

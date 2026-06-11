@@ -1,5 +1,5 @@
-/* ============================================================
-   CREATOR DNA — App Logic (static MVP, mock data)
+﻿/* ============================================================
+   XORA — App Logic (static MVP, mock data)
    Supabase-ready: every data write goes through DB.* stubs
    ============================================================ */
 
@@ -49,7 +49,7 @@ const I18N_KEY = "cdna_lang";
 const LANGS = ["en", "tr"];
 const TRANSLATIONS = {
   en: {
-    brand: "Creator DNA",
+    brand: "XORA",
     adminBadge: "ADMIN",
     navHow: "How it works",
     navDiscover: "What you'll discover",
@@ -65,7 +65,7 @@ const TRANSLATIONS = {
     navLogout: "Log out",
     navContinueX: "Continue with X",
     heroEyebrow: "Profile analysis · X (Twitter)",
-    heroTitle: "Discover Your <span class=\"grad-text\">Creator DNA</span>",
+    heroTitle: "Discover Your <span class=\"grad-text\">XORA</span>",
     heroLede: "Your profile is not just a profile. It is a character file with receipts: content style, audience psychology, creator personality, growth potential, and a report people actually want to share.",
     heroAnalyze: "Analyze My Profile",
     heroSample: "See Sample Report",
@@ -80,7 +80,7 @@ const TRANSLATIONS = {
     step03: "STEP 03",
     connectTitle: "Connect your X account",
     connectText: "One tap. We read your public posting patterns: style, rhythm, tone, and the clues hiding in plain sight.",
-    getTitle: "Get your Creator DNA",
+    getTitle: "Get your XORA",
     getText: "One of 20 creator archetypes, nine scored dimensions, psychological signals, and a growth playbook built for your timeline personality.",
     shareTitle: "Share your card",
     shareText: "Download it, post it on X, start a debate... maybe keep it friendly.",
@@ -111,16 +111,16 @@ const TRANSLATIONS = {
     faq2Q: "What data do you use?",
     faq2A: "Only public profile signals: posting patterns, writing style, and engagement rhythm. We never read DMs and never post on your behalf without an explicit tap.",
     faq3Q: "How accurate are the archetypes?",
-    faq3A: "Creator DNA blends linguistic style analysis with behavioral patterns across 20 creator archetypes. It is a mirror, not a verdict, but the mirror has jokes.",
+    faq3A: "XORA blends linguistic style analysis with behavioral patterns across 20 creator archetypes. It is a mirror, not a verdict, but the mirror has jokes.",
     faq4Q: "Can I analyze accounts that are not mine?",
     faq4A: "Yes, that is the paid side. Single profiles from $3, packs of 5 or 25, or unlimited monthly for power users, scouts, and brand teams.",
     faq5Q: "Will the person know I analyzed them?",
     faq5A: "No. Profile analyses are private to you unless you choose to share the card.",
-    footerNote: "© 2026 CREATOR DNA · MVP DEMO",
-    adminFooterNote: "© 2026 CREATOR DNA · ADMIN · MVP DEMO",
+    footerNote: "© 2026 XORA · MVP DEMO",
+    adminFooterNote: "© 2026 XORA · ADMIN · MVP DEMO",
     dashShareTop: "Share on X",
     dashCardStudio: "Card Studio",
-    dashTypeLabel: "Your Creator DNA",
+    dashTypeLabel: "Your XORA",
     dashNine: "Nine dimensions",
     dashShape: "DNA shape",
     dashPosting: "Posting profile",
@@ -146,13 +146,13 @@ const TRANSLATIONS = {
     upsellAnalyze: "Analyze Another Profile",
     upsellPlans: "View Plans",
     profileEyebrow: "Premium · Deep analysis",
-    profileTitle: "Decode <span class=\"grad-text\">anyone's</span> Creator DNA",
+    profileTitle: "Decode <span class=\"grad-text\">anyone's</span> XORA",
     profileText: "Enter any public X handle. Get their archetype, audience, influence score, monetization potential, and a 12-month growth prediction.",
     handleLabel: "X handle to analyze",
     handlePlaceholder: "@anyhandle",
     runDeep: "Run deep analysis",
     credits: "Credits:",
-    resultLabel: "Creator DNA ·",
+    resultLabel: "XORA ·",
     audienceAnalysis: "Audience analysis",
     audienceMatch: "Audience match",
     growthPrediction: "Growth prediction",
@@ -217,7 +217,7 @@ const TRANSLATIONS = {
     pricingBottomTitle: "Not sure yet? <span class=\"grad-text\">Meet yourself first.</span>",
     pricingBottomText: "Run your own free report. Most people buy their first pack within ten minutes of seeing their own card.",
     loginTitle: "Decode your profile",
-    loginSub: "Connect your X account to generate your Creator DNA report. Free for your own profile.",
+    loginSub: "Connect your X account to generate your XORA report. Free for your own profile.",
     divider: "MOCK AUTH · OAUTH-READY",
     oauthNote: "This demo simulates the X OAuth flow. The real integration plugs into the same <span class=\"mono\">Auth.login()</span> entry point.",
     yourHandle: "Your X handle",
@@ -249,15 +249,15 @@ const TRANSLATIONS = {
     pack25Price: "25-Pack ($)",
     monthlyPrice: "Unlimited / mo ($)",
     savePricing: "Save pricing",
-    reportTitle: "Creator DNA Report",
+    reportTitle: "XORA Report",
     creatorType: "Creator Type",
     topTraits: "Top Traits",
     cardAudienceMatch: "Audience Match",
     growthScore: "Growth Score",
     viralPotential: "Viral Potential",
-    cardLine: "I discovered my Creator DNA.",
+    cardLine: "I discovered my XORA.",
     discoverYours: "discover yours",
-    shareText: "I discovered my Creator DNA.",
+    shareText: "I discovered my XORA.",
     cardDownloadToast: "Card downloaded",
     shareToast: "Opening X to share...",
     referralCopied: "Referral link copied",
@@ -273,7 +273,7 @@ const TRANSLATIONS = {
     unlimitedAdded: "unlimited added"
   },
   tr: {
-    brand: "XKarakter",
+    brand: "XORA",
     adminBadge: "ADMIN",
     navHow: "Nasıl çalışır",
     navDiscover: "Neyi keşfedeceksin",
@@ -289,7 +289,7 @@ const TRANSLATIONS = {
     navLogout: "Çıkış yap",
     navContinueX: "X ile devam et",
     heroEyebrow: "Profil analizi · X (Twitter)",
-    heroTitle: "<span class=\"grad-text\">XKarakter</span> dosyanı aç",
+    heroTitle: "<span class=\"grad-text\">XORA</span> dosyanı aç",
     heroLede: "Profilin düz profil değil, karakter dosyası. İçerik tarzını, kitle psikolojini, karakter tipini, büyüme ihtimalini ve paylaşmalık raporunu tek ekranda gör.",
     heroAnalyze: "Profilimi Analiz Et",
     heroSample: "Örnek Raporu Gör",
@@ -304,7 +304,7 @@ const TRANSLATIONS = {
     step03: "ADIM 03",
     connectTitle: "X hesabını bağla",
     connectText: "Tek dokunuş. Herkese açık paylaşım ritmini, tonunu, tarzını ve saklanan sinyalleri okuruz.",
-    getTitle: "XKarakter raporunu al",
+    getTitle: "XORA raporunu al",
     getText: "20 karakter tipinden biri, dokuz skor, psikolojik sinyaller ve timeline kişiliğine göre büyüme reçetesi.",
     shareTitle: "Kartını paylaş",
     shareText: "Kartını indir, X'te paylaş, kavga başlatma... belki.",
@@ -335,16 +335,16 @@ const TRANSLATIONS = {
     faq2Q: "Hangi verileri kullanıyorsunuz?",
     faq2A: "Sadece herkese açık profil sinyalleri: paylaşım düzeni, yazı tarzı ve etkileşim ritmi. DM okumayız, açık onayın olmadan paylaşım yapmayız.",
     faq3Q: "Karakter tipleri ne kadar doğru?",
-    faq3A: "XKarakter, dil tarzı analiziyle davranış sinyallerini 20 içerik üretici arketipiyle eşleştirir. Hüküm değil, ayna. Ama ayna biraz dobra.",
+    faq3A: "XORA, dil tarzı analiziyle davranış sinyallerini 20 içerik üretici arketipiyle eşleştirir. Hüküm değil, ayna. Ama ayna biraz dobra.",
     faq4Q: "Bana ait olmayan hesapları analiz edebilir miyim?",
     faq4A: "Evet, ücretli taraf orası. Tek profil $3, 5'li veya 25'li paketler ve yoğun kullanıcılar için sınırsız aylık plan var.",
     faq5Q: "Analiz ettiğim kişi bunu öğrenir mi?",
     faq5A: "Hayır. Profil analizleri, kartı paylaşmayı seçmediğin sürece sana özeldir.",
-    footerNote: "© 2026 XKARAKTER · MVP DEMO",
-    adminFooterNote: "© 2026 XKARAKTER · ADMIN · MVP DEMO",
+    footerNote: "© 2026 XORA · MVP DEMO",
+    adminFooterNote: "© 2026 XORA · ADMIN · MVP DEMO",
     dashShareTop: "X'te paylaş",
     dashCardStudio: "Kart Stüdyosu",
-    dashTypeLabel: "XKarakter tipin",
+    dashTypeLabel: "XORA tipin",
     dashNine: "Dokuz boyut",
     dashShape: "Karakter şekli",
     dashPosting: "Paylaşım profili",
@@ -376,7 +376,7 @@ const TRANSLATIONS = {
     handlePlaceholder: "@herhangibiri",
     runDeep: "Derin analizi çalıştır",
     credits: "Kredi:",
-    resultLabel: "XKarakter ·",
+    resultLabel: "XORA ·",
     audienceAnalysis: "Kitle analizi",
     audienceMatch: "Kitle uyumu",
     growthPrediction: "Büyüme tahmini",
@@ -441,7 +441,7 @@ const TRANSLATIONS = {
     pricingBottomTitle: "Kararsız mısın? <span class=\"grad-text\">Önce kendinle tanış.</span>",
     pricingBottomText: "Kendi ücretsiz raporunu al. Çoğu kişi kartını gördükten sonraki on dakika içinde ilk paketini alıyor.",
     loginTitle: "Profilini çöz",
-    loginSub: "X hesabını bağla ve XKarakter raporunu üret. Kendi profilin ücretsiz.",
+    loginSub: "X hesabını bağla ve XORA raporunu üret. Kendi profilin ücretsiz.",
     divider: "MOCK AUTH · OAUTH'A HAZIR",
     oauthNote: "Bu demo X OAuth akışını simüle eder. Gerçek entegrasyon aynı <span class=\"mono\">Auth.login()</span> giriş noktasına bağlanır.",
     yourHandle: "X kullanıcı adın",
@@ -473,7 +473,7 @@ const TRANSLATIONS = {
     pack25Price: "25'li Paket ($)",
     monthlyPrice: "Sınırsız / ay ($)",
     savePricing: "Fiyatı kaydet",
-    reportTitle: "XKarakter Raporu",
+    reportTitle: "XORA Raporu",
     creatorType: "Karakter Tipi",
     topTraits: "En Baskın Özellikler",
     cardAudienceMatch: "Kitle Uyumu",
@@ -497,6 +497,191 @@ const TRANSLATIONS = {
     unlimitedAdded: "sınırsız eklendi"
   }
 };
+
+/* ---------- XORA product language overrides ---------- */
+Object.assign(TRANSLATIONS.en, {
+  brand: "XORA",
+  navHow: "X Mirror",
+  navDiscover: "X Stalk",
+  navPricing: "Credits",
+  navFaq: "Trust",
+  navReport: "My Card",
+  navAnalyze: "X Stalk",
+  navCards: "Card Studio",
+  navDashboard: "My Card",
+  navContinueX: "Continue with X",
+  heroEyebrow: "X identity cards · powered by XORA",
+  heroTitle: "Ever wondered who you are on X?",
+  heroLede: "XORA reads your posts and turns your X identity into a shareable character card.",
+  heroAnalyze: "Reveal my card",
+  heroSample: "See a sample card",
+  statReports: "Cards revealed",
+  statProfiles: "Profiles peeked at",
+  statRating: "Too honest rating",
+  mirrorTitle: "X Mirror",
+  mirrorText: "Reveal your own X character. Free, fast, and slightly too honest.",
+  stalkTitle: "X Stalk",
+  stalkText: "Analyze another public account when curiosity wins. Uses Curiosity Credits.",
+  matchTitle: "X Match",
+  matchText: "Compare two handles and see if the timeline chemistry is real or just noise.",
+  mirrorCta: "Reveal my card",
+  stalkCta: "Stalk a profile",
+  matchCta: "Test compatibility",
+  ethicsTitle: "Tiny reality check",
+  ethicsText: "This is not a clinical or psychological diagnosis. It is a playful content-style analysis based on public posts.",
+  xoraAside: "XORA can be a little too honest.",
+  reportTitle: "X Identity Card",
+  creatorType: "Character Type",
+  cardAudienceMatch: "Audience Match",
+  growthScore: "Growth Score",
+  viralPotential: "Viral Potential",
+  cardLine: "I discovered my X identity.",
+  shareText: "I discovered my X identity.",
+  discoverYours: "reveal yours",
+  dashDownload: "Download card",
+  dashShareTop: "Share on X",
+  dashCardStudio: "Card Studio",
+  dashTypeLabel: "XORA says you are",
+  dashNine: "Card scores",
+  dashShape: "Signal shape",
+  dashPosting: "Profile notes",
+  credits: "Curiosity Credits:",
+  curiosityCredits: "Curiosity Credits",
+  lastCard: "Latest card",
+  history: "Past analyses",
+  characterHistory: "Character history",
+  reanalyzeDate: "Next re-analysis",
+  shareImageNote: "X does not attach the image automatically. Download your card and attach it to the post.",
+  profileEyebrow: "X Stalk · paid curiosity",
+  profileTitle: "Stalk a public X profile",
+  profileText: "Drop a public handle. XORA will make a character read, then ask for a credit before the juicy bits.",
+  handleLabel: "X handle",
+  runDeep: "Stalk a profile",
+  matchEyebrow: "X Match",
+  matchTitlePage: "Test two X identities",
+  matchTextPage: "Two handles. One compatibility score. Probably one group chat argument.",
+  firstHandle: "First X handle",
+  secondHandle: "Second X handle",
+  runMatch: "Test compatibility",
+  matchResultTitle: "Compatibility read",
+  premiumTitle: "This uses Curiosity Credits",
+  premiumText: "We would make this free, but X data does not arrive with tea. Unlock the full read with credits.",
+  unlockFrom: "Get credits from $3",
+  recentSearches: "Recent curiosity",
+  noSearches: "No peeking yet. Curiosity starts above.",
+  cardEyebrow: "X Identity Card",
+  cardTitle: "Make your card ready for the timeline",
+  cardText: "Pick a style, download the 1080x1350 card, then add it to your X post.",
+  copyCaption: "Copy caption",
+  pricingEyebrow: "Curiosity Credits",
+  pricingTitle: "Your card is free. <span class=\"grad-text\">Curiosity costs.</span>",
+  pricingText: "Reveal yourself for free. X Stalk and X Match use Curiosity Credits.",
+  pricingBottomTitle: "Start with the mirror.",
+  pricingBottomText: "Your own X identity card is free. Then decide who else deserves XORA's honesty.",
+  pricingCtaAnalyze: "Reveal my card",
+  startFree: "Reveal my card",
+  analyzeOne: "Stalk a profile",
+  get5: "Get 5 credits",
+  get25: "Get 25 credits",
+  goUnlimited: "Go unlimited",
+  loginTitle: "Let XORA read your X self",
+  loginSub: "Connect with X in this demo flow and reveal your shareable X identity card.",
+  authorize: "Reveal my card",
+  footerNote: "© 2026 XORA · STATIC MVP",
+  adminFooterNote: "© 2026 XORA · ADMIN · STATIC MVP"
+});
+Object.assign(TRANSLATIONS.tr, {
+  brand: "XORA",
+  navHow: "X Mirror",
+  navDiscover: "X Stalk",
+  navPricing: "Krediler",
+  navFaq: "Güven",
+  navReport: "Kartım",
+  navAnalyze: "X Stalk",
+  navCards: "Kart Stüdyosu",
+  navDashboard: "Kartım",
+  navContinueX: "X ile giriş yap",
+  heroEyebrow: "X kimlik kartları · XORA okur",
+  heroTitle: "X’te nasıl biri olduğunu merak ettin mi?",
+  heroLede: "XORA, paylaşımlarına bakar ve X’teki karakterini çıkarır. Gerçek hayatta başka biri olabilirsin; ama X’te de bir kimliğin var.",
+  heroAnalyze: "Kendi kartımı çıkar",
+  heroSample: "Örnek karta bak",
+  statReports: "Çıkan kart",
+  statProfiles: "Merak edilen profil",
+  statRating: "Fazla dürüst puanı",
+  mirrorTitle: "X Mirror",
+  mirrorText: "Kendi X karakterini öğren. Ücretsiz, hızlı ve bazen fazla dürüst.",
+  stalkTitle: "X Stalk",
+  stalkText: "Başka bir hesabı merak et. Merak Kredisi kullanır, dedikodu değil analiz yapar.",
+  matchTitle: "X Match",
+  matchText: "İki hesabın uyumunu test et. Timeline kimyası mı, algoritma kazası mı?",
+  mirrorCta: "Kendi kartımı çıkar",
+  stalkCta: "Bir hesabı merak et",
+  matchCta: "Uyum testi yap",
+  ethicsTitle: "Küçük gerçeklik notu",
+  ethicsText: "Bu klinik/psikolojik teşhis değildir. Herkese açık paylaşımlara dayalı eğlenceli içerik tarzı analizidir.",
+  xoraAside: "XORA bazen fazla dürüst olabilir.",
+  reportTitle: "X Kimlik Kartı",
+  creatorType: "Karakter Tipi",
+  cardAudienceMatch: "Kitle Uyumu",
+  growthScore: "Büyüme Skoru",
+  viralPotential: "Viral Potansiyel",
+  cardLine: "Benim X karakterim bu çıktı.",
+  shareText: "Benim X karakterim bu çıktı.",
+  discoverYours: "seninkini çıkar",
+  dashDownload: "Kartımı indir",
+  dashShareTop: "X’te paylaş",
+  dashCardStudio: "Kart Stüdyosu",
+  dashTypeLabel: "XORA’ya göre sen",
+  dashNine: "Kart skorları",
+  dashShape: "Sinyal şekli",
+  dashPosting: "Profil notları",
+  credits: "Merak Kredisi:",
+  curiosityCredits: "Merak Kredileri",
+  lastCard: "Son kartım",
+  history: "Geçmiş analizler",
+  characterHistory: "Karakter geçmişi",
+  reanalyzeDate: "Tekrar analiz tarihi",
+  shareImageNote: "X görseli otomatik ekletmiyor. Kartı indir, açılan X paylaşımına görseli ekle.",
+  profileEyebrow: "X Stalk · ücretli merak",
+  profileTitle: "Bir X hesabını merak et",
+  profileText: "Herkese açık bir kullanıcı adı gir. XORA karakter okumasını yapar, detaylar için Merak Kredisi ister.",
+  handleLabel: "X kullanıcı adı",
+  runDeep: "Bir hesabı merak et",
+  matchEyebrow: "X Match",
+  matchTitlePage: "İki X kimliğini karşılaştır",
+  matchTextPage: "İki kullanıcı adı. Bir uyum skoru. Muhtemelen bir grup sohbeti tartışması.",
+  firstHandle: "İlk X kullanıcı adı",
+  secondHandle: "İkinci X kullanıcı adı",
+  runMatch: "Uyum testi yap",
+  matchResultTitle: "Uyum okuması",
+  premiumTitle: "Bu Merak Kredisi kullanır",
+  premiumText: "Bunu ücretsiz yapmak isterdik ama X verisi bize çayla gelmiyor. Detaylı okuma için kredi kullan.",
+  unlockFrom: "$3’dan kredi al",
+  recentSearches: "Son merakların",
+  noSearches: "Henüz kimseyi merak etmedin. Merak yukarıda başlıyor.",
+  cardEyebrow: "X Kimlik Kartı",
+  cardTitle: "Kartını timeline’a hazırla",
+  cardText: "Stil seç, 1080x1350 kartı indir, sonra X paylaşımına ekle.",
+  copyCaption: "Metni kopyala",
+  pricingEyebrow: "Merak Kredileri",
+  pricingTitle: "Kendi karakterin ücretsiz. <span class=\"grad-text\">Başkalarını merak etmek biraz masraflı.</span>",
+  pricingText: "Kendi kartını ücretsiz çıkar. X Stalk ve X Match Merak Kredisi kullanır.",
+  pricingBottomTitle: "Önce aynaya bak.",
+  pricingBottomText: "Kendi X kimlik kartın ücretsiz. Sonra XORA’nın dürüstlüğünü kime yönelteceğine karar ver.",
+  pricingCtaAnalyze: "Kendi kartımı çıkar",
+  startFree: "Kendi kartımı çıkar",
+  analyzeOne: "Bir hesabı merak et",
+  get5: "5 kredi al",
+  get25: "25 kredi al",
+  goUnlimited: "Sınırsıza geç",
+  loginTitle: "XORA X’teki seni okusun",
+  loginSub: "Demo akışında X ile giriş yap ve paylaşılabilir X kimlik kartını çıkar.",
+  authorize: "Kendi kartımı çıkar",
+  footerNote: "© 2026 XORA · STATİK MVP",
+  adminFooterNote: "© 2026 XORA · ADMIN · STATİK MVP"
+});
+
 function lang() {
   const saved = Store.get(I18N_KEY);
   return LANGS.includes(saved) ? saved : "en";
@@ -515,7 +700,7 @@ function applyI18n(scope = document) {
   const l = lang();
   document.documentElement.lang = l;
   document.title = document.title
-    .replaceAll(l === "tr" ? "Creator DNA" : "XKarakter", t("brand"))
+    .replaceAll(l === "tr" ? "XORA" : "XORA", t("brand"))
     .replaceAll(l === "tr" ? "Log in" : "Giriş", l === "tr" ? "Giriş" : "Log in");
   scope.querySelectorAll("[data-i18n]").forEach(el => { el.innerHTML = t(el.dataset.i18n); });
   scope.querySelectorAll("[data-i18n-placeholder]").forEach(el => { el.setAttribute("placeholder", t(el.dataset.i18nPlaceholder)); });
@@ -531,7 +716,7 @@ function langToggleHTML() {
   return '<div class="lang-toggle" role="group" aria-label="Language"><button type="button" data-lang="en" onclick="setLang(\'en\')">EN</button><button type="button" data-lang="tr" onclick="setLang(\'tr\')">TR</button></div>';
 }
 
-/* ---------- 20 Creator DNA archetypes ---------- */
+/* ---------- 20 XORA archetypes ---------- */
 const DNA_TYPES = [
   { id:"philosopher", name:"The Philosopher", emoji:"🧠",
     desc:"You turn everyday noise into ideas people quote back at you. Your feed reads like a thinking gym — abstract, layered, and quietly addictive.",
@@ -935,16 +1120,30 @@ function toast(msg) {
   t._h = setTimeout(() => t.classList.remove("show"), 2600);
 }
 
+function siteUrl() {
+  const base = window.location.href.split(/[?#]/)[0].replace(/[^/]*$/, "");
+  return base || "https://xora.app/";
+}
+function cardScores(report) {
+  const keys = ["Writing Style", "Humor", "Creativity", "Audience Trust", "Virality Potential"];
+  return keys.map(key => [metricLabel(key), report.scores[key]]);
+}
+function cardComment(report) {
+  if (lang() === "tr") return "XORA okudu: " + typeName(report.type) + " enerjin timeline'da saklanamıyor.";
+  return "XORA read: your " + typeName(report.type) + " energy is hard to hide on the timeline.";
+}
+function avatarLetters(report) {
+  return report.handle.replace("@", "").slice(0, 2).toUpperCase() || "XO";
+}
 function shareOnX(report) {
   DB.logShare(report.handle);
-  const text = `${t("shareText")}\n\n${report.handle} -> ${typeName(report.type)} ${report.type.emoji}\n${t("growthScore")}: ${report.growthScore}/100\n${t("viralPotential")}: ${report.scores["Virality Potential"]}/100\n\n${t("discoverYours")}:`;
-  const url = "https://creatordna.app?ref=" + report.handle.replace("@", "");
-  window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(url), "_blank");
+  const text = `${t("shareText")}\n\n${report.handle} -> ${typeName(report.type)} ${report.type.emoji}\n${t("viralPotential")}: ${report.scores["Virality Potential"]}/100\n\n${t("discoverYours")}:`;
+  window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(siteUrl()), "_blank");
   toast(t("shareToast"));
 }
 
 function copyReferral(handle) {
-  const link = "https://creatordna.app?ref=" + handle.replace("@", "");
+  const link = siteUrl() + "?ref=" + handle.replace("@", "");
   const done = () => toast(t("referralCopied"));
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(link).then(done).catch(() => { prompt("Copy your referral link:", link); });
@@ -1026,78 +1225,35 @@ function renderCardPNG(report, variant = "violet") {
   const c = document.createElement("canvas");
   c.width = W; c.height = H;
   const ctx = c.getContext("2d");
-
-  // background
   const palettes = {
-    violet:   { a: "#12092b", b: "#0a0518", c: "#061226", glow: ["#7c3aed", "#38bdf8"], accent: "#38bdf8" },
-    electric: { a: "#021024", b: "#06030d", c: "#1b0836", glow: ["#38bdf8", "#22d3ee"], accent: "#22d3ee" },
-    mono:     { a: "#101015", b: "#0a0a0f", c: "#0d0d12", glow: ["#9ca3af", "#e5e7eb"], accent: "#e5e7eb" }
+    violet:   { bg: "#11140b", panel: "#f5ff3d", accent: "#7dd3fc", ink: "#f8fafc", dark: "#060706" },
+    electric: { bg: "#071316", panel: "#7dd3fc", accent: "#f8ff62", ink: "#f8fafc", dark: "#061014" },
+    mono:     { bg: "#0b0b0b", panel: "#f8fafc", accent: "#bef264", ink: "#f8fafc", dark: "#050505" }
   };
   const p = palettes[variant] || palettes.violet;
-  const bg = ctx.createLinearGradient(0, 0, W, H);
-  bg.addColorStop(0, p.a); bg.addColorStop(0.55, p.b); bg.addColorStop(1, p.c);
-  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-
-  // glow orb
-  const orb = ctx.createRadialGradient(W - 140, 160, 10, W - 140, 160, 420);
-  orb.addColorStop(0, p.glow[0] + "99"); orb.addColorStop(0.5, p.glow[1] + "33"); orb.addColorStop(1, "transparent");
-  ctx.fillStyle = orb; ctx.fillRect(0, 0, W, H);
-  const orb2 = ctx.createRadialGradient(100, H - 120, 10, 100, H - 120, 380);
-  orb2.addColorStop(0, p.glow[1] + "55"); orb2.addColorStop(1, "transparent");
-  ctx.fillStyle = orb2; ctx.fillRect(0, 0, W, H);
-
-  // frame
-  ctx.strokeStyle = "rgba(255,255,255,0.16)";
-  ctx.lineWidth = 2;
-  roundRect(ctx, 40, 40, W - 80, H - 80, 36); ctx.stroke();
-
-  const L = 110;
-  ctx.textAlign = "left";
-
-  // brand
-  ctx.fillStyle = p.accent;
-  ctx.font = "600 30px 'JetBrains Mono', monospace";
-  ctx.fillText(t("reportTitle").toUpperCase(), L, 160);
-
-  // handle
-  ctx.fillStyle = "rgba(255,255,255,0.62)";
-  ctx.font = "44px 'JetBrains Mono', monospace";
-  ctx.fillText(report.handle, L, 320);
-
-  // type
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "700 108px 'Space Grotesk', sans-serif";
-  wrapText(ctx, typeName(report.type).toUpperCase(), L, 440, W - 220, 112);
-
-  // traits
-  ctx.fillStyle = "rgba(255,255,255,0.45)";
-  ctx.font = "26px 'JetBrains Mono', monospace";
-  ctx.fillText(t("topTraits").toUpperCase(), L, 700);
-  drawChips(ctx, dynList(report.topTraits), L, 730, p.accent);
-
-  // audience
-  ctx.fillStyle = "rgba(255,255,255,0.45)";
-  ctx.font = "26px 'JetBrains Mono', monospace";
-  ctx.fillText(t("cardAudienceMatch").toUpperCase(), L, 890);
-  drawChips(ctx, typeAudience(report.type), L, 920, "#ffffff");
-
-  // growth score
-  ctx.fillStyle = "rgba(255,255,255,0.45)";
-  ctx.font = "26px 'JetBrains Mono', monospace";
-  ctx.fillText(t("growthScore").toUpperCase(), L, 1090);
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "700 130px 'Space Grotesk', sans-serif";
-  ctx.fillText(String(report.growthScore), L, 1215);
-  const w = ctx.measureText(String(report.growthScore)).width;
-  ctx.fillStyle = "rgba(255,255,255,0.4)";
-  ctx.font = "44px 'JetBrains Mono', monospace";
-  ctx.fillText("/100", L + w + 18, 1215);
-
-  // footer
-  ctx.fillStyle = "rgba(255,255,255,0.35)";
-  ctx.font = "24px 'JetBrains Mono', monospace";
-  ctx.fillText("xkarakter.app  ·  " + t("cardLine"), L, 1268);
-
+  ctx.fillStyle = p.bg; ctx.fillRect(0, 0, W, H);
+  const glow = ctx.createRadialGradient(860, 150, 20, 860, 150, 520);
+  glow.addColorStop(0, p.panel + "cc"); glow.addColorStop(1, "transparent");
+  ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+  roundRect(ctx, 54, 54, W - 108, H - 108, 42); ctx.fillStyle = "rgba(255,255,255,0.06)"; ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.22)"; ctx.lineWidth = 3; ctx.stroke();
+  ctx.fillStyle = p.panel; ctx.font = "700 38px 'JetBrains Mono', monospace"; ctx.fillText(t("reportTitle").toUpperCase(), 96, 150);
+  ctx.fillStyle = "rgba(255,255,255,0.72)"; ctx.font = "34px 'JetBrains Mono', monospace"; ctx.fillText(report.handle, 96, 220);
+  roundRect(ctx, 96, 270, 220, 220, 44); ctx.fillStyle = p.panel; ctx.fill();
+  ctx.fillStyle = p.dark; ctx.font = "700 82px 'Space Grotesk', sans-serif"; ctx.textAlign = "center"; ctx.fillText(avatarLetters(report), 206, 405); ctx.textAlign = "left";
+  ctx.fillStyle = "#fff"; ctx.font = "700 88px 'Space Grotesk', sans-serif"; wrapText(ctx, typeName(report.type).toUpperCase(), 350, 330, 600, 92);
+  ctx.fillStyle = "rgba(255,255,255,0.74)"; ctx.font = "28px 'Inter', sans-serif"; wrapText(ctx, cardComment(report), 350, 530, 590, 38);
+  let y = 650;
+  cardScores(report).forEach(([label, val]) => {
+    ctx.fillStyle = "rgba(255,255,255,0.72)"; ctx.font = "24px 'JetBrains Mono', monospace"; ctx.fillText(label.toUpperCase(), 96, y);
+    ctx.fillStyle = "#fff"; ctx.font = "700 34px 'Space Grotesk', sans-serif"; ctx.fillText(String(val), 830, y);
+    ctx.fillStyle = "rgba(255,255,255,0.12)"; roundRect(ctx, 96, y + 18, 820, 18, 9); ctx.fill();
+    ctx.fillStyle = p.panel; roundRect(ctx, 96, y + 18, Math.max(18, 820 * val / 100), 18, 9); ctx.fill();
+    y += 88;
+  });
+  ctx.fillStyle = p.accent; ctx.font = "700 28px 'JetBrains Mono', monospace"; ctx.fillText(t("topTraits").toUpperCase(), 96, 1112);
+  drawChips(ctx, dynList(report.topTraits), 96, 1142, p.panel);
+  ctx.fillStyle = "rgba(255,255,255,0.55)"; ctx.font = "24px 'JetBrains Mono', monospace"; ctx.fillText(t("cardLine"), 96, 1268);
   return c.toDataURL("image/png");
 }
 function roundRect(ctx, x, y, w, h, r) {
@@ -1137,7 +1293,7 @@ function downloadCard(report, variant) {
   const url = renderCardPNG(report, variant);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "creator-dna-" + report.handle.replace("@", "") + "-" + variant + ".png";
+  a.download = "xora-" + report.handle.replace("@", "") + "-" + variant + ".png";
   document.body.appendChild(a); a.click(); a.remove();
   toast(t("cardDownloadToast"));
 }
@@ -1159,18 +1315,24 @@ function hydrateNav() {
 function cardHTML(report, variant = "") {
   return `
   <div class="dna-card ${variant}">
-    <div class="card-brand">${t("reportTitle").toUpperCase()}</div>
-    <div class="card-user">${report.handle}</div>
-    <div class="card-sec">${t("creatorType")}</div>
-    <div class="card-type">${typeName(report.type).toUpperCase()}</div>
+    <div class="card-topline"><span>${t("reportTitle")}</span><strong>XORA</strong></div>
+    <div class="card-hero-row">
+      <div class="card-avatar">${avatarLetters(report)}</div>
+      <div>
+        <div class="card-user">${report.handle}</div>
+        <div class="card-sec">${t("creatorType")}</div>
+        <div class="card-type">${typeName(report.type)}</div>
+      </div>
+    </div>
+    <div class="mini-score-grid">
+      ${cardScores(report).map(([label, value]) => `<div class="mini-score"><span>${label}</span><strong>${value}</strong></div>`).join("")}
+    </div>
     <div class="card-sec">${t("topTraits")}</div>
     <div class="chiprow">${dynList(report.topTraits).map(trait => `<span class="chip">${trait}</span>`).join("")}</div>
     <div class="card-sec">${t("cardAudienceMatch")}</div>
     <div class="chiprow">${typeAudience(report.type).map(aud => `<span class="chip blue">${aud}</span>`).join("")}</div>
-    <div class="card-sec">${t("growthScore")}</div>
-    <div class="card-score"><span class="big">${report.growthScore}</span><span class="of">/100</span></div>
-    <div class="card-sec">${t("viralPotential")}</div>
-    <div class="card-score"><span class="big">${report.scores["Virality Potential"]}</span><span class="of">/100</span></div>
+    <div class="card-callout"><span>${t("viralPotential")}</span><strong>${report.scores["Virality Potential"]}/100</strong></div>
+    <p class="card-comment">${cardComment(report)}</p>
     <div class="card-foot">${t("cardLine")}</div>
   </div>`;
 }

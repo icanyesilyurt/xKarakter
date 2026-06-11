@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Card Studio — Creator DNA</title>
+<title>Card Studio — XORA</title>
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -13,12 +13,12 @@
 
 <nav class="nav">
   <div class="nav-inner">
-    <a class="logo" href="index.html"><span class="logo-mark">▲</span><span data-brand>Creator DNA</span></a>
+    <a class="logo" href="index.html"><span class="logo-mark">XO</span><span data-brand>XORA</span></a>
     <div class="nav-links">
       <a href="dashboard.html" data-i18n="navReport">My Report</a>
-      <a href="profile-analysis.html" data-i18n="navAnalyze">Analyze a Profile</a>
-      <a href="share-card.html" class="active" data-i18n="navCards">Share Cards</a>
-      <a href="pricing.html" data-i18n="navPricing">Pricing</a>
+      <a href="profile-analysis.html" data-i18n="navAnalyze">X Stalk</a>
+      <a href="share-card.html" class="active" data-i18n="navCards">Card Studio</a>
+      <a href="pricing.html" data-i18n="navCredits">Credits</a>
     </div>
     <div id="nav-auth"></div>
   </div>
@@ -47,6 +47,7 @@
         <button class="btn btn-primary" id="btn-download" data-i18n="dashDownload">Download Card</button>
         <button class="btn btn-ghost" id="btn-share" data-i18n="dashShareTop">Share on X</button>
       </div>
+      <p class="share-note" data-i18n="shareImageNote">X does not attach the image automatically. Download your card and attach it to the post.</p>
       <p class="mono" style="font-size:11px;color:var(--text-faint);margin-top:12px"><span data-i18n="exportNote">EXPORTS AT 1080x1350 · OPTIMIZED FOR X TIMELINE</span></p>
     </div>
 
@@ -80,8 +81,8 @@
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <a class="logo" href="index.html"><span class="logo-mark">▲</span><span data-brand>Creator DNA</span></a>
-    <div class="footer-note" data-i18n="footerNote">© 2026 CREATOR DNA · MVP DEMO</div>
+    <a class="logo" href="index.html"><span class="logo-mark">XO</span><span data-brand>XORA</span></a>
+    <div class="footer-note" data-i18n="footerNote">© 2026 XORA · MVP DEMO</div>
   </div>
 </footer>
 
@@ -103,7 +104,7 @@
   document.getElementById("g-mono").innerHTML = cardHTML(report, "v-mono");
 
   // caption
-  const caption = `${t("cardLine")}\n\n${report.handle} -> ${typeName(report.type)} ${report.type.emoji}\n${t("topTraits")}: ${dynList(report.topTraits).join(" · ")}\n${t("growthScore")}: ${report.growthScore}/100\n${t("viralPotential")}: ${report.scores["Virality Potential"]}/100\n\nxkarakter.app`;
+  const caption = `${t("cardLine")}\n\n${report.handle} -> ${typeName(report.type)} ${report.type.emoji}\n${t("topTraits")}: ${dynList(report.topTraits).join(" · ")}\n${t("growthScore")}: ${report.growthScore}/100\n${t("viralPotential")}: ${report.scores["Virality Potential"]}/100\n\nxora.app`;
   document.getElementById("caption").textContent = caption;
 
   // variant switching

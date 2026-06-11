@@ -1,195 +1,95 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Creator DNA — Discover Your Creator DNA</title>
-<meta name="description" content="Understand your content style, audience psychology, creator personality, growth potential, and digital identity.">
+<title>XORA — X Identity Cards</title>
+<meta name="description" content="XORA turns your X identity into a shareable character card.">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
 <nav class="nav">
   <div class="nav-inner">
-    <a class="logo" href="index.html"><span class="logo-mark">▲</span><span data-brand>Creator DNA</span></a>
+    <a class="logo" href="index.html"><span class="logo-mark">XO</span><span data-brand>XORA</span></a>
     <div class="nav-links">
-      <a href="#how" data-i18n="navHow">How it works</a>
-      <a href="#discover" data-i18n="navDiscover">What you\'ll discover</a>
-      <a href="pricing.html" data-i18n="navPricing">Pricing</a>
-      <a href="#faq" data-i18n="navFaq">FAQ</a>
+      <a href="#mirror" data-i18n="navHow">X Mirror</a>
+      <a href="profile-analysis.html" data-i18n="navDiscover">X Stalk</a>
+      <a href="profile-analysis.html#match" data-i18n="matchTitle">X Match</a>
+      <a href="pricing.html" data-i18n="navCredits">Credits</a>
     </div>
     <div id="nav-auth"></div>
   </div>
 </nav>
-
 <main>
-  <!-- HERO -->
-  <header class="hero">
+  <header class="hero xora-hero">
     <div class="container hero-inner">
       <div>
-        <span class="eyebrow" data-i18n="heroEyebrow">Profile analysis · X (Twitter)</span>
-        <h1 data-i18n="heroTitle">Discover Your <span class="grad-text">Creator DNA</span></h1>
-        <p class="lede" data-i18n="heroLede">Understand your content style, audience psychology, creator personality, growth potential, and digital identity - in one beautiful, shareable report.</p>
+        <span class="eyebrow" data-i18n="heroEyebrow">X identity cards · powered by XORA</span>
+        <h1 data-i18n="heroTitle">Ever wondered who you are on X?</h1>
+        <p class="lede" data-i18n="heroLede">XORA reads your posts and turns your X identity into a shareable character card.</p>
         <div class="hero-cta">
-          <a href="login.html" class="btn btn-primary btn-lg" data-i18n="heroAnalyze">Analyze My Profile</a>
-          <a href="dashboard.html?demo=1" class="btn btn-ghost btn-lg" data-i18n="heroSample">See Sample Report</a>
+          <a href="login.html" class="btn btn-primary btn-lg" data-i18n="mirrorCta">Reveal my card</a>
+          <a href="profile-analysis.html" class="btn btn-ghost btn-lg" data-i18n="stalkCta">Stalk a profile</a>
         </div>
       </div>
-      <div class="orb-wrap" aria-hidden="true">
-        <div class="orb"></div>
-        <div class="orb-card" id="hero-card"></div>
-      </div>
-    </div>
-
-    <div class="container">
-      <div class="stats-strip">
-        <div class="glass stat-box reveal"><div class="num grad-text">50,000+</div><div class="lbl" data-i18n="statReports">Reports Generated</div></div>
-        <div class="glass stat-box reveal"><div class="num grad-text">200,000+</div><div class="lbl" data-i18n="statProfiles">Profiles Analyzed</div></div>
-        <div class="glass stat-box reveal"><div class="num grad-text">4.9 / 5</div><div class="lbl" data-i18n="statRating">User Rating</div></div>
-      </div>
+      <div class="xora-card-stage" id="hero-card"></div>
     </div>
   </header>
 
-  <!-- HOW IT WORKS -->
-  <section class="section" id="how">
+  <section class="section xora-experiences" id="mirror">
     <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow" data-i18n="howEyebrow">How it works</span>
-        <h2 data-i18n="howTitle">From handle to identity in under a minute</h2>
-        <p data-i18n="howText">No surveys. No 40-question quizzes. Your profile already holds the answers.</p>
-      </div>
-      <div class="grid-3">
-        <div class="glass glass-hover feature-card reveal">
-          <span class="step-num" data-i18n="step01">STEP 01</span>
-          <div class="icon">𝕏</div>
-          <h3 data-i18n="connectTitle">Connect your X account</h3>
-          <p data-i18n="connectText">One tap. We read your public posting patterns - style, rhythm, tone, and the signals hiding in plain sight.</p>
-        </div>
-        <div class="glass glass-hover feature-card reveal">
-          <span class="step-num" data-i18n="step02">STEP 02</span>
-          <div class="icon">🧬</div>
-          <h3 data-i18n="getTitle">Get your Creator DNA</h3>
-          <p data-i18n="getText">One of 20 creator archetypes, nine scored dimensions, your psychological signals, and a growth playbook built for you.</p>
-        </div>
-        <div class="glass glass-hover feature-card reveal">
-          <span class="step-num" data-i18n="step03">STEP 03</span>
-          <div class="icon">🚀</div>
-          <h3 data-i18n="shareTitle">Share your card</h3>
-          <p data-i18n="shareText">A designed report card made for the timeline. Post it, tag friends, and compare DNA types.</p>
-        </div>
+      <div class="experience-grid">
+        <a class="experience-card reveal" href="login.html">
+          <span class="experience-kicker">01</span>
+          <h2 data-i18n="mirrorTitle">X Mirror</h2>
+          <p data-i18n="mirrorText">Reveal your own X character. Free, fast, and slightly too honest.</p>
+          <strong data-i18n="mirrorCta">Reveal my card</strong>
+        </a>
+        <a class="experience-card reveal" href="profile-analysis.html">
+          <span class="experience-kicker">02</span>
+          <h2 data-i18n="stalkTitle">X Stalk</h2>
+          <p data-i18n="stalkText">Analyze another public account when curiosity wins. Uses Curiosity Credits.</p>
+          <strong data-i18n="stalkCta">Stalk a profile</strong>
+        </a>
+        <a class="experience-card reveal" href="profile-analysis.html#match">
+          <span class="experience-kicker">03</span>
+          <h2 data-i18n="matchTitle">X Match</h2>
+          <p data-i18n="matchText">Compare two handles and see if the timeline chemistry is real or just noise.</p>
+          <strong data-i18n="matchCta">Test compatibility</strong>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- WHY PEOPLE SHARE -->
-  <section class="section" style="padding-top:0">
+  <section class="section center xora-trust" style="padding-top:0">
     <div class="container">
       <div class="section-head reveal">
-        <span class="eyebrow" data-i18n="whyEyebrow">Why people share it</span>
-        <h2 data-i18n="whyTitle">It\'s not analytics. It\'s identity.</h2>
-        <p data-i18n="whyText">Nobody screenshots a dashboard. Everybody screenshots a mirror.</p>
-      </div>
-      <div class="grid-4">
-        <div class="glass glass-hover feature-card reveal"><div class="icon">🪞</div><h3 data-i18n="selfTitle">Self-discovery</h3><p data-i18n="selfText">See yourself the way the timeline sees you - sharper than any bio you\'ve written.</p></div>
-        <div class="glass glass-hover feature-card reveal"><div class="icon">👑</div><h3 data-i18n="statusTitle">Status</h3><p data-i18n="statusText">Your archetype is a flex. "The Visionary, 91/100" says more than a follower count.</p></div>
-        <div class="glass glass-hover feature-card reveal"><div class="icon">👀</div><h3 data-i18n="curiosityTitle">Curiosity</h3><p data-i18n="curiosityText">Once you know your DNA, you need to know everyone else\'s. That\'s the game.</p></div>
-        <div class="glass glass-hover feature-card reveal"><div class="icon">⚔️</div><h3 data-i18n="comparisonTitle">Comparison</h3><p data-i18n="comparisonText">Tag your group chat. Argue about who got "The Rebel." Settle it publicly.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHAT YOU'LL DISCOVER -->
-  <section class="section" id="discover" style="padding-top:0">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow" data-i18n="discoverEyebrow">What you\'ll discover</span>
-        <h2 data-i18n="discoverTitle">Nine dimensions. Twenty archetypes. One you.</h2>
-      </div>
-      <div class="score-grid" id="discover-grid"></div>
-    </div>
-  </section>
-
-  <!-- SAMPLE REPORT PREVIEW -->
-  <section class="section center" style="padding-top:0">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow" data-i18n="sampleEyebrow">Sample report</span>
-        <h2 data-i18n="sampleTitle">This is what you\'ll be posting in 60 seconds</h2>
-      </div>
-      <div style="max-width:380px;margin:0 auto" class="reveal" id="sample-card"></div>
-      <div style="margin-top:28px" class="reveal">
-        <a href="dashboard.html?demo=1" class="btn btn-ghost" data-i18n="sampleOpen">Open the full sample report -></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- PRICING TEASER -->
-  <section class="section" style="padding-top:0">
-    <div class="container">
-      <div class="glass cta-band reveal">
-        <h2 data-i18n="pricingCtaTitle">Your report is <span class="grad-text">free.</span> Theirs isn\'t.</h2>
-        <p data-i18n="pricingCtaText">Analyze your own profile free, forever. Curious about a friend, a rival, or your favorite account? Unlock other profiles from $3.</p>
-        <div class="hero-cta" style="justify-content:center">
-          <a href="login.html" class="btn btn-primary" data-i18n="pricingCtaAnalyze">Analyze My Profile - Free</a>
-          <a href="pricing.html" class="btn btn-ghost" data-i18n="pricingCtaSee">See Pricing</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="section" id="faq" style="padding-top:0">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow" data-i18n="faqEyebrow">FAQ</span>
-        <h2 data-i18n="faqTitle">Questions, answered</h2>
-      </div>
-      <div class="faq reveal" style="max-width:760px">
-        <details><summary data-i18n="faq1Q">Is my report really free?</summary><p data-i18n="faq1A">Yes. Analyzing your own profile is free forever - full archetype, all nine scores, and a downloadable share card. Paid plans are only for analyzing other people\'s profiles.</p></details>
-        <details><summary data-i18n="faq2Q">What data do you use?</summary><p data-i18n="faq2A">Only public profile signals: posting patterns, writing style, and engagement rhythm. We never read DMs and we never post on your behalf without an explicit tap.</p></details>
-        <details><summary data-i18n="faq3Q">How accurate are the archetypes?</summary><p data-i18n="faq3A">Creator DNA blends linguistic style analysis with behavioral patterns across 20 researched creator archetypes. It\'s a mirror, not a verdict - most people say it\'s uncomfortably accurate.</p></details>
-        <details><summary data-i18n="faq4Q">Can I analyze accounts that aren\'t mine?</summary><p data-i18n="faq4A">Yes - that\'s the paid side. Single profiles from $3, packs of 5 or 25, or unlimited monthly for power users, scouts, and brand teams.</p></details>
-        <details><summary data-i18n="faq5Q">Will the person know I analyzed them?</summary><p data-i18n="faq5A">No. Profile analyses are private to you unless you choose to share the card.</p></details>
+        <span class="eyebrow" data-i18n="ethicsTitle">Tiny reality check</span>
+        <h2 data-i18n="xoraAside">XORA can be a little too honest.</h2>
+        <p data-i18n="ethicsText">This is not a clinical or psychological diagnosis. It is a playful content-style analysis based on public posts.</p>
       </div>
     </div>
   </section>
 </main>
-
 <footer class="site-footer">
   <div class="container footer-inner">
-    <a class="logo" href="index.html"><span class="logo-mark">▲</span><span data-brand>Creator DNA</span></a>
+    <a class="logo" href="index.html"><span class="logo-mark">XO</span><span data-brand>XORA</span></a>
     <div class="links">
-      <a href="pricing.html" data-i18n="navPricing">Pricing</a>
+      <a href="pricing.html" data-i18n="navCredits">Credits</a>
       <a href="login.html" data-i18n="navLogin">Log in</a>
       <a href="admin.html" data-i18n="navAdmin">Admin</a>
     </div>
-    <div class="footer-note" data-i18n="footerNote">© 2026 CREATOR DNA · MVP DEMO</div>
+    <div class="footer-note" data-i18n="footerNote">© 2026 XORA · STATIC MVP</div>
   </div>
 </footer>
-
 <script src="script.js"></script>
 <script>
-  // hero floating card + sample card
   const demo = analyzeProfile("sample_creator");
   document.getElementById("hero-card").innerHTML = cardHTML(demo);
-  document.getElementById("sample-card").innerHTML = cardHTML(analyzeProfile("naval"), "v-electric");
-
-  // discover grid
-  const grid = document.getElementById("discover-grid");
-  const sampleVals = [82, 71, 66, 28, 91, 74, 63, 57, 88];
-  METRICS.forEach((m, i) => {
-    grid.insertAdjacentHTML("beforeend", `
-      <div class="glass glass-hover score-card reveal">
-        <div class="label">${metricLabel(m)}</div>
-        <div class="value grad-text">${sampleVals[i]}%</div>
-        <div class="score-bar"><div class="fill" data-w="${sampleVals[i]}"></div></div>
-      </div>`);
-  });
   initReveal();
-  animateBars();
   applyI18n();
 </script>
 </body>

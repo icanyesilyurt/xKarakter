@@ -1,4 +1,4 @@
-﻿# Creator DNA — Supabase Database Schema
+﻿# XORA — Supabase Database Schema
 
 Schema documentation for migrating the static MVP to Supabase. The frontend is already structured around a `DB.*` data layer in `script.js` — each stub maps 1:1 to a table below.
 

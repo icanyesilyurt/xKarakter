@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pricing — Creator DNA</title>
+<title>Credits — XORA</title>
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -13,11 +13,11 @@
 
 <nav class="nav">
   <div class="nav-inner">
-    <a class="logo" href="index.html"><span class="logo-mark">▲</span><span data-brand>Creator DNA</span></a>
+    <a class="logo" href="index.html"><span class="logo-mark">XO</span><span data-brand>XORA</span></a>
     <div class="nav-links">
       <a href="index.html#how" data-i18n="navHow">How it works</a>
-      <a href="pricing.html" class="active" data-i18n="navPricing">Pricing</a>
-      <a href="profile-analysis.html" data-i18n="navAnalyze">Analyze a Profile</a>
+      <a href="pricing.html" class="active" data-i18n="navCredits">Credits</a>
+      <a href="profile-analysis.html" data-i18n="navAnalyze">X Stalk</a>
     </div>
     <div id="nav-auth"></div>
   </div>
@@ -25,7 +25,7 @@
 
 <main class="container section">
   <div class="section-head center reveal" style="margin-left:auto;margin-right:auto;text-align:center">
-    <span class="eyebrow" data-i18n="pricingEyebrow">Pricing</span>
+    <span class="eyebrow" data-i18n="pricingEyebrow">Credits</span>
     <h2 data-i18n="pricingTitle">You\'re free. <span class="grad-text">Everyone else costs extra.</span></h2>
     <p data-i18n="pricingText">Your own report never costs a thing. Pay only when curiosity points outward.</p>
   </div>
@@ -63,7 +63,7 @@
       <div class="price">$10</div>
       <div class="per" data-i18n="profiles5">5 profiles · $2 each</div>
       <ul>
-        <li data-i18n="pack5_1">5 profile analyses</li>
+        <li data-i18n="pack5_1">5 credits</li>
         <li data-i18n="pack5_2">Detailed deep reports</li>
         <li data-i18n="pack5_3">All premium scores</li>
         <li data-i18n="pack5_4">Share cards for each</li>
@@ -76,7 +76,7 @@
       <div class="price">$39</div>
       <div class="per" data-i18n="profiles25">25 profiles · $1.56 each</div>
       <ul>
-        <li data-i18n="pack25_1">25 profile analyses</li>
+        <li data-i18n="pack25_1">25 credits</li>
         <li data-i18n="pack25_2">Brand compatibility</li>
         <li data-i18n="pack25_3">Community power index</li>
         <li data-i18n="pack25_4">Priority processing</li>
@@ -89,7 +89,7 @@
       <div class="price">$99</div>
       <div class="per" data-i18n="perMonth">per month</div>
       <ul>
-        <li data-i18n="unlimited1">Unlimited analyses</li>
+        <li data-i18n="unlimited1">Unlimited credits</li>
         <li data-i18n="unlimited2">For scouts &amp; brand teams</li>
         <li data-i18n="unlimited3">Growth predictions</li>
         <li data-i18n="unlimited4">Everything in 25-Pack</li>
@@ -107,14 +107,14 @@
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <a class="logo" href="index.html"><span class="logo-mark">▲</span><span data-brand>Creator DNA</span></a>
-    <div class="footer-note" data-i18n="footerNote">© 2026 CREATOR DNA · MVP DEMO</div>
+    <a class="logo" href="index.html"><span class="logo-mark">XO</span><span data-brand>XORA</span></a>
+    <div class="footer-note" data-i18n="footerNote">© 2026 XORA · MVP DEMO</div>
   </div>
 </footer>
 
 <script src="script.js"></script>
 <script>
-  // mock checkout — adds analysis credits, redirects to profile analysis
+  // mock checkout — adds analysis credits, redirects to credit
   document.querySelectorAll("[data-buy]").forEach(btn => {
     btn.addEventListener("click", () => {
       if (!Auth.user()) { window.location.href = "login.html"; return; }
